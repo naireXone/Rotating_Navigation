@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #274774;
+    color: white;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+.container { 
+    background-color: orange;
+    transform-origin: top left; /* Set rotation origin */
+    transform: rotate(0deg); /* Initial rotation */
+    transition: transform 0.5s linear; /* Smooth transition */
+    width: 100vw; /* Full viewport width */
+    height: 100vh; /* Full viewport height */
+    padding: 50px;
+}
+
+.container.show-nav { /* Added class to show navigation */
+    transform: rotate(-20deg); /* Rotate container to reveal nav */
+    transition: transform 0.5s ease; /* Smooth transition */
+}
+
+.circle-container {
+    position: fixed;
+    top: -100px; /*To make the circle a half circle laying on the edge of the page*/
+    left: -100px; /*To make the circle a half circle laying on the edge of the page*/
+}
+
+.circle { /* The rotating circle at the top-left corner of the page*/
+    width: 200px;
+    height: 200px;
+    background-color: #274774;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.5s linear;
+}
+
+.container.show-nav .circle { /* Rotate circle when nav is shown */
+    transform: rotate(-80deg); /* Rotate circle to align with container */
+    transition: transform 1s ease;
+}
+
+.circle button { /* The buttons inside the circle */
+    position: absolute;
+    cursor: pointer;
+    top: 50%;
+    left: 50%;
+    height: 100px;
+    background: transparent; /*makes the buttons disappear behind the circle*/
+    border: 0;
+    font-size: 30px;
+    color: white;
+}
+
+.circle button:focus {
+    outline: none;
+}
+
+.circle button#open { /* Open button position */
+    left: 60%;
+}
+
+.circle button#close { /* Close button position */
+    top: 60%;
+    transform: rotate(90deg); /* Rotate the close button to align with circle */
+    transform-origin: top left; /* Set rotation origin */
+}
+
+.container.show-nav + nav li { /* When nav is shown, slide in nav items */
+    transform: translateX(0);
+    transition-delay: 0.3s; /* Delay to sync with container rotation */
+}
+
+nav {
+    position: fixed; /* Fixed position to stay in place */
+    bottom: 40px; /* Positioning from bottom */
+    left: 0; /* Align to left */
+    z-index: 100; /* Ensure nav is above other content */
+}
+
+nav ul {
+    list-style: none;
+    padding-left: 30px;
+}
+
+nav ul li {
+    text-transform: uppercase; /* Uppercase text */
+    margin: 40px 0;
+    color: white;
+    transform: translateX(-100%); /* Initially hide nav items */
+    transition: transform 0.5s ease-in; /* Smooth transition */
+}
+
+nav ul li i { /* Icon styles */
+    margin-right: 15px; /* Space between icon and text */
+    font-size: 30px;
+}
+
+nav ul li + li {
+    margin-left: 20px; /*The list items after the first list item stick out more for style purposes*/
+    transform: translateX(-150%); /* Initially hide nav items */
+}
+
+nav ul li + li + li {
+    margin-left: 30px; /*The list items after the first two list items stick out more for style purposes*/
+    transform: translateX(-200%); /* Initially hide nav items */
+}
+
+nav ul li + li + li + li {
+    margin-left: 40px; /*The list items after the first three list items stick out more for style purposes*/
+    transform: translateX(-250%); /* Initially hide nav items */
+}
+
+.content {
+    margin: 50px auto;
+    max-width: 1000px;
+}
+
+.content h1 {
+    margin: 0;
+}
+
+.content p {
+    color: white;
+    font-size: 50px;
+}
